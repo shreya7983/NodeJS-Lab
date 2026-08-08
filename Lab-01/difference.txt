@@ -1,0 +1,9 @@
+Browser JavaScript browser ke andar chalti hai.
+
+Node.js browser ke bahar chalti hai.
+
+Browser JavaScript DOM use karti hai.
+
+Node.js File System use karta hai.
+
+Node.js backend development ke liye use hota hai.

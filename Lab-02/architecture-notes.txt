@@ -1,0 +1,11 @@
+1. What is the Event Loop?
+
+The Event Loop is the mechanism that allows Node.js to handle multiple operations without blocking the execution of the program. It continuously checks whether there are pending tasks and executes them one by one. This makes Node.js efficient for handling many client requests simultaneously.
+
+2. Is Node.js single-threaded or multi-threaded?
+
+Node.js primarily uses a single-threaded event loop to execute JavaScript code. However, it uses the libuv library, which internally manages a thread pool for operations like file handling and networking. This allows Node.js to perform asynchronous tasks efficiently while keeping JavaScript execution single-threaded.
+
+3. What is the role of libuv?
+
+libuv is a C library used by Node.js to provide asynchronous I/O operations. It manages the event loop, thread pool, timers, networking, and file system operations. It enables Node.js to perform non-blocking operations and improve performance.
