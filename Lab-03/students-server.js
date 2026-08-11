@@ -1,8 +1,20 @@
 const http = require('http'); 
+
+const PORT = process.env.PORT || 3000;
+
 const students = [ 
- { id: 1, name: "Aman", course: "BCA" }, 
- { id: 2, name: "Nandani", course: "BCA" }, 
- { id: 3, name: "Abhishek", course: "BIT" } 
+ { id: 1, name: "Gauri", course: "BCA" }, 
+ { id: 2, name: "Kanak", course: "BCA" }, 
+ { id: 3, name: "Nisha", course: "BCA" },
+ { id: 4, name: "Pragya", course: "BCA" },
+ { id: 5, name: "Nisha", course: "BCA" },
+ { id: 6, name: "Shreya", course: "BCA" },
+ { id: 7, name: "Mikki", course: "BCA" },
+ { id: 8, name: "Yadev", course: "BCA" },
+ { id: 9, name: "Rishabh", course: "BCA" },
+ { id: 10, name: "Aayush", course: "BCA" },
+ { id: 11, name: "Aaditya", course: "BCA" },
+
 ]; 
 
 const items = [
@@ -72,4 +84,8 @@ else {
     res.end(JSON.stringify({ error: "Route not found" }));
 }
 }); 
-server.listen(3000, () => console.log("Server running on port 3000"));
+//server.listen(3000, () => console.log("Server running on port 3000"));
+
+server.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
