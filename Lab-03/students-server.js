@@ -27,14 +27,62 @@ const items = [
 const server = http.createServer((req, res) => { 
  res.setHeader('Content-Type', 'application/json'); 
 
- if (req.url === '/students') { 
- res.end(JSON.stringify(students)); 
- } 
+
+if (req.url === '/') {
+    res.writeHead(302, {
+        'Location': '/students'
+    });
+    res.end();
+}
+
+else if (req.url === '/students') {
+    res.end(JSON.stringify(students));
+}
+
 
  else if (req.url === '/students/course/BCA') {
     const bcaStudents = students.filter(s => s.course === 'BCA');
 
     res.end(JSON.stringify(bcaStudents));
+}
+
+else if (req.url === '/students/stats') {
+
+    const totalStudents = students.length;
+
+    const bcaStudents = students.filter(
+        s => s.course === 'BCA'
+    ).length;
+
+    const bitStudents = students.filter(
+        s => s.course === 'BIT'
+    ).length;
+
+    const stats = {
+        totalStudents: totalStudents,
+        BCAStudents: bcaStudents,
+        BITStudents: bitStudents
+    };
+
+    res.end(JSON.stringify(stats));
+}
+
+else if (req.url.startsWith('/students/search/')) {
+
+    const searchName = req.url.split('/')[3].toLowerCase();
+
+    const results = students.filter(
+        s => s.name.toLowerCase() === searchName
+    );
+
+    if (results.length > 0) {
+        res.end(JSON.stringify(results));
+    } else {
+        res.writeHead(404);
+        res.end(JSON.stringify({
+            error: "No student found with this name"
+        }));
+    }
 }
 
 else if (req.url.startsWith('/students/')) {
